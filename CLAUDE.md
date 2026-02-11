@@ -256,6 +256,14 @@ See `.specify/memory/constitution.md` for code quality, testing, performance, se
 - N/A (frontend only - data stored in backend Neon PostgreSQL) (002-frontend-integration)
 - TypeScript (Next.js 14, React 18) + Next.js 14.0.4, React 18.2, Tailwind CSS 3.3, next/font/google (Inter) (003-ui-ux-design-system)
 - N/A (frontend-only — data in Neon PostgreSQL via existing API) (003-ui-ux-design-system)
+- Python 3.9+ (backend), TypeScript/JavaScript (frontend) + FastAPI 0.104.1, OpenAI Agents SDK (`openai-agents`), FastMCP (`fastmcp`), SQLModel 0.0.8, Next.js 14, React 18, `@openai/chatkit-react` (004-ai-chat-conversation)
+- Neon Serverless PostgreSQL (existing) — new tables: conversation, message (004-ai-chat-conversation)
+- Python 3.12 + FastMCP 2.14+, OpenAI Agents SDK 0.8+, SQLModel 0.0.22+, FastAPI 0.115+ (005-mcp-task-tools)
+- Neon Serverless PostgreSQL (existing `task` table — no schema changes) (005-mcp-task-tools)
+- TypeScript (Next.js 14, React 18) + Next.js App Router, React 18, Tailwind CSS, AuthContext (existing) (006-public-layout-auth-pages)
+- N/A (frontend-only — no schema changes) (006-public-layout-auth-pages)
+- Python 3.9+ (backend), TypeScript (frontend Next.js 14) + FastAPI, SQLModel, OpenAI Agents SDK (backend); React 18, Next.js App Router (frontend) (007-conversation-title-logic)
+- Neon Serverless PostgreSQL (existing `conversation` table — add `title` column) (007-conversation-title-logic)
 
 ## Recent Changes
 - 002-frontend-integration: Added JavaScript/TypeScript (Next.js 16+), React 18+ + Next.js 16+, React 18+, Better Auth, axios, Tailwind CSS

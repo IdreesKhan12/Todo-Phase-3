@@ -13,6 +13,7 @@ class Settings:
         self.environment = os.getenv("ENVIRONMENT", "development")
         self.debug = os.getenv("DEBUG", "false").lower() == "true"
         self.better_auth_secret = os.getenv("BETTER_AUTH_SECRET", "")
+        self.openai_api_key = os.getenv("OPENAI_API_KEY", "")
 
 
 settings = Settings()

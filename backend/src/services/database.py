@@ -2,6 +2,8 @@ from sqlmodel import SQLModel, create_engine, Session
 from sqlalchemy import text, inspect
 from ..config.settings import settings
 from typing import Generator
+from ..models.conversation_model import Conversation  # noqa: F401
+from ..models.message_model import Message  # noqa: F401
 
 
 # Create the database engine with the Neon database URL
@@ -30,6 +32,11 @@ def _run_migrations():
         if "due_date" not in columns:
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE task ADD COLUMN due_date VARCHAR"))
+    if inspector.has_table("conversation"):
+        columns = [col["name"] for col in inspector.get_columns("conversation")]
+        if "title" not in columns:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE conversation ADD COLUMN title VARCHAR(50)"))
 
 
 def get_session() -> Generator[Session, None, None]:

@@ -17,6 +17,12 @@ export const API_CONFIG = {
     UPDATE: (userId, taskId) => `/api/${userId}/tasks/${taskId}?user_id=${userId}`,
     DELETE: (userId, taskId) => `/api/${userId}/tasks/${taskId}?user_id=${userId}`,
     TOGGLE: (userId, taskId) => `/api/${userId}/tasks/${taskId}/complete?user_id=${userId}`,
+  },
+
+  CHAT: {
+    SEND: (userId) => `/api/${userId}/chat`,
+    CONVERSATIONS: (userId) => `/api/${userId}/conversations`,
+    MESSAGES: (userId, convId) => `/api/${userId}/conversations/${convId}/messages`,
   }
 };
 

@@ -12,18 +12,26 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>('dark');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
     // Only access localStorage after component mounts (client-side only)
+    // One-time migration: switch default from light to dark
+    if (!localStorage.getItem('theme-default-migrated')) {
+      localStorage.removeItem('theme');
+      localStorage.setItem('theme-default-migrated', '1');
+    }
+
     const storedTheme = localStorage.getItem('theme') as Theme | null;
-    if (storedTheme === 'dark' || storedTheme === 'light') {
-      setTheme(storedTheme);
-      if (storedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
+    if (storedTheme === 'light') {
+      setTheme('light');
+      document.documentElement.classList.remove('dark');
+    } else {
+      // Default to dark
+      setTheme('dark');
+      document.documentElement.classList.add('dark');
     }
   }, []);
 

@@ -10,7 +10,7 @@ def create_task(session: Session, task_data: TaskCreate) -> Task:
     """
     Create a new task in the database.
     """
-    db_task = Task.from_orm(task_data)
+    db_task = Task.model_validate(task_data)
     # Set the current time for created_at and updated_at
     now = datetime.now(pytz.UTC)
     db_task.created_at = now
@@ -47,7 +47,7 @@ def update_task(session: Session, task_id: int, user_id: str, task_data: TaskUpd
     if not db_task:
         return None
 
-    update_data = task_data.dict(exclude_unset=True)
+    update_data = task_data.model_dump(exclude_unset=True)
     for key, value in update_data.items():
         setattr(db_task, key, value)
 

@@ -41,7 +41,7 @@ def create_task_endpoint(
     if task.due_date:
         _validate_due_date(task.due_date)
 
-    task_dict = task.dict()
+    task_dict = task.model_dump()
     task_dict['user_id'] = token_user_id
     updated_task = TaskCreate(**task_dict)
 
